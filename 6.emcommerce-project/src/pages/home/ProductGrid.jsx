@@ -1,6 +1,6 @@
 import Product from "./Product";
 
-export function ProductGrid({ products, loadCart }) {
+export function ProductGrid({ products }) {
   return (
     <>
       <div className="products-grid">
@@ -8,7 +8,7 @@ export function ProductGrid({ products, loadCart }) {
           products.map((product) => {
 
             return (
-              <Product key={product.id} product={product} loadCart={loadCart} />
+              <Product key={product.id} product={product} />
             )
           })
         }

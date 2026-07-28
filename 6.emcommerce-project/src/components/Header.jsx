@@ -1,7 +1,9 @@
 import { Link, NavLink } from 'react-router';
 import './Header.css'
+import { useCart } from '../context/CartContext';
 
-export function Header({ cart }) {
+export function Header() {
+  const { cart } = useCart();
   let totalQuantity = 0;
 
   cart.forEach((cartItem) => {

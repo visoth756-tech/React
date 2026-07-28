@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
 import { formatMoney } from '../../utils/money';
 import axios from 'axios';
+import { useCart } from '../../context/CartContext';
 
-export default function Product({ product, loadCart }) {
+export default function Product({ product }) {
+  const { loadCart } = useCart();
+
   const [qty, setQty] = useState(1);
   const handleAddCart = async () => {
     await axios.post('/api/cart-items', {

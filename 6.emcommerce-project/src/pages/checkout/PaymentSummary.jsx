@@ -1,6 +1,9 @@
 import { formatMoney } from "../../utils/money";
 
 export function PaymentSummary({ paymentSummary }) {
+  function formatItem(value) {
+    return value <= 1 ? `Item (${value})` : `Items (${value})`;
+  }
   return (
     <div className="payment-summary">
       <div className="payment-summary-title">
@@ -10,7 +13,7 @@ export function PaymentSummary({ paymentSummary }) {
       {paymentSummary && (
         <>
           <div className="payment-summary-row">
-            <div>Items ({paymentSummary.totalItems}):</div>
+            <div>{formatItem(paymentSummary.totalItems)}:</div>
             <div className="payment-summary-money">
               {formatMoney(paymentSummary.productCostCents)}
             </div>

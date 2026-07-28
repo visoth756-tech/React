@@ -6,7 +6,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 
-export function Tracking({ cart }) {
+export function Tracking() {
   const { orderId, productId } = useParams();
   const [order, setOrder] = useState(null);
 
@@ -39,7 +39,7 @@ export function Tracking({ cart }) {
       <title>Tracking</title>
       <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
 
-      <Header cart={cart} />
+      <Header />
 
       <div className="tracking-page">
         <div className="order-tracking">

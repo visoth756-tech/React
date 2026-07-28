@@ -6,7 +6,7 @@ import axios from 'axios';
 import './OrdersPage.css';
 import { OrderGrid } from './OrderGrid';
 
-export function OrdersPage({ cart }) {
+export function OrdersPage() {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export function OrdersPage({ cart }) {
       <title>Orders</title>
       <link rel="icon" href="images/orders-favicon.png" />
 
-      <Header cart={cart} />
+      <Header/>
 
       <div className="orders-page">
         <div className="page-title">Your Orders</div>

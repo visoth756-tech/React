@@ -7,7 +7,7 @@ import { CheckoutPage } from './pages/checkout/CheckoutPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
 import { Tracking } from './pages/tracking/Tracking';
 import { NotFoundPage } from './components/NotFoundPage';
-
+import { CartContext } from './context/CartContext'
 import './App.css';
 
 function App() {
@@ -17,18 +17,21 @@ function App() {
     setCart(response.data);
   }
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadCart();
   }, []); // add the array to make it run or load the website once
 
   return (
-    <Routes>
-      <Route path="/" element={<HomePage cart={cart} loadCart={loadCart} />} />
-      <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
-      <Route path="orders" element={<OrdersPage cart={cart} />} />
-      <Route path="tracking/:orderId/:productId" element={<Tracking cart={cart} />} />
+    <CartContext.Provider value={{ cart, loadCart }}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="orders" element={<OrdersPage />} />
+        <Route path="tracking/:orderId/:productId" element={<Tracking />} />
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </CartContext.Provider>
   );
 }
 

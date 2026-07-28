@@ -1,8 +1,11 @@
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
+import { useCart } from "../../context/CartContext";
 
-export function DeliveryOption({ cartItem, deliveryOptions, loadCart }) {
+export function DeliveryOption({ cartItem, deliveryOptions }) {
+  const { loadCart } = useCart();
+
   return (
     <div className="delivery-options">
       <div className="delivery-options-title">

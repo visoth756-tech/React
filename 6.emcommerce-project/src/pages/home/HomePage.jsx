@@ -5,9 +5,11 @@ import { Header } from '../../components/Header';
 import { ProductGrid } from './ProductGrid';
 
 import './HomePage.css';
-export function HomePage({ cart, loadCart }) {
+import { useCart } from '../../context/CartContext';
+export function HomePage() {
   const [products, setProducts] = useState([]);
 
+  const { cart } = useCart();
   useEffect(() => {
     // fetch('http://localhost:3000/api/products')
     //   .then((response) => {
@@ -38,7 +40,7 @@ export function HomePage({ cart, loadCart }) {
       <Header cart={cart} />
 
       <div className="home-page">
-        <ProductGrid products={products} loadCart={loadCart} />
+        <ProductGrid products={products} />
       </div>
 
     </>

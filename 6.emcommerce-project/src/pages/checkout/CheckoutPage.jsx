@@ -7,8 +7,10 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 
 import './CheckoutPage.css';
+import { useCart } from '../../context/CartContext';
 
-export function CheckoutPage({ cart, loadCart }) {
+export function CheckoutPage() {
+  const { cart } = useCart();
   const [deliveryOptions, setDeliveryOption] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -20,24 +22,25 @@ export function CheckoutPage({ cart, loadCart }) {
     setPaymentSummary(response.data);
   }
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchCheckoutData();
   }, [cart]);
 
-  if (!cart.length || !deliveryOptions.length) {
-    return <div>Loading...</div>;
-  }
+  // if (!cart.length || !deliveryOptions.length) {
+  //   return <div>Loading...</div>;
+  // }
   return (
     <>
       <link rel="icon" href="images/cart-favicon.png" />
       <title>Checkout</title>
 
-      <CheckoutHeader />
+      <CheckoutHeader paymentSummary={paymentSummary} />
 
       <div className="checkout-page">
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart} />
+          <OrderSummary deliveryOptions={deliveryOptions} />
           <PaymentSummary paymentSummary={paymentSummary} />
         </div>
       </div >

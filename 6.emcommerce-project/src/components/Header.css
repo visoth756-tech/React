@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+.header {
+  @apply fixed top-0 left-0 right-0 h-15
+         bg-[rgb(8,79,45)] text-white
+         flex items-center justify-between
+         px-3.75;
+}
+
+/* LEFT */
+.left-section {
+  @apply w-52;
+}
+
+@media (max-width: 800px) {
+  .left-section {
+    @apply w-auto;
+  }
+}
+
+/* LINKS */
+.header-link {
+  @apply inline-block px-[9.5px] py-1.5
+         rounded cursor-pointer no-underline border border-transparent;
+}
+
+.header-link:hover {
+  @apply border-white;
+}
+
+/* LOGO */
+.logo {
+  @apply h-6.5 mt-px;
+}
+
+.mobile-logo {
+  @apply hidden;
+}
+
+@media (max-width: 675px) {
+  .logo {
+    @apply hidden;
+  }
+
+  .mobile-logo {
+    @apply block h-6.5 mt-px;
+  }
+}
+
+/* MIDDLE */
+.middle-section {
+  @apply flex flex-1 max-w-230 mx-2.5 items-center bg-white text-gray-500 rounded-sm;
+}
+
+.search-bar {
+  @apply flex-1 min-w-0 h-9.5
+         px-3.75 text-black
+         outline-none border-none
+         rounded-l-md;
+}
+
+.search-button {
+  @apply h-9.5 px-3
+         bg-[rgb(186,255,190)]
+         flex items-center justify-center
+         rounded-r-md;
+}
+
+.search-icon {
+  @apply h-5;
+}
+
+/* RIGHT */
+.right-section {
+  @apply w-45 shrink-0 flex justify-end;
+}
+
+.orders-link {
+  @apply flex items-center px-3.25 text-white;
+}
+
+.orders-text {
+  @apply text-[15px] font-bold;
+}
+
+.cart-link {
+  @apply flex items-center relative text-white;
+}
+
+.cart-icon {
+  @apply w-9.5;
+}
+
+.cart-text {
+  @apply ml-1.25 text-[15px] font-bold;
+}
+
+.cart-quantity {
+  @apply absolute top-[6.5px] right-11.5
+         w-6.5 text-center
+         text-[14px] font-bold
+         text-[rgb(8,79,45)];
+}

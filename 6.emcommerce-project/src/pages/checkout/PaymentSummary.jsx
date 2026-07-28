@@ -1,8 +1,20 @@
+import axios from "axios";
 import { formatMoney } from "../../utils/money";
+import { useCart } from "../../context/CartContext";
+import { useNavigate } from "react-router";
 
 export function PaymentSummary({ paymentSummary }) {
+  const { loadCart } = useCart();
+  const nav = useNavigate();
+
   function formatItem(value) {
     return value <= 1 ? `Item (${value})` : `Items (${value})`;
+  }
+
+  const createOrder = async () => {
+    await axios.post('/api/orders');
+    await loadCart();
+    nav('/orders');
   }
   return (
     <div className="payment-summary">
@@ -47,7 +59,9 @@ export function PaymentSummary({ paymentSummary }) {
             </div>
           </div>
 
-          <button className="place-order-button button-primary">
+          <button className="place-order-button button-primary"
+            onClick={createOrder}
+          >
             Place your order
           </button>
         </>

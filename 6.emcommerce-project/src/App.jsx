@@ -10,6 +10,8 @@ import { NotFoundPage } from './components/NotFoundPage';
 import { CartContext } from './context/CartContext'
 import './App.css';
 
+window.axios = axios;
+
 function App() {
   const [cart, setCart] = useState([]);
   const loadCart = async () => {

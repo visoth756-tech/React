@@ -5,14 +5,21 @@ import { useCart } from '../../context/CartContext';
 
 export default function Product({ product }) {
   const { loadCart } = useCart();
-
   const [qty, setQty] = useState(1);
+  const [showAddMessage, setShowAddMessage] = useState(false);
+
   const handleAddCart = async () => {
     await axios.post('/api/cart-items', {
       productId: product.id,
       quantity: qty
     });
     await loadCart();
+
+    setShowAddMessage(true);
+
+    setTimeout(() => {
+      setShowAddMessage(false);
+    }, 2000)
   }
 
   const handleQtySelected = (e) => {
@@ -59,7 +66,10 @@ export default function Product({ product }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div
+        className="added-to-cart"
+        style={{ opacity: showAddMessage ? 1 : 0 }}
+      >
         <img src="images/icons/checkmark.png" />
         Added
       </div>

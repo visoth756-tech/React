@@ -14,21 +14,22 @@ export function CheckoutPage() {
   const [deliveryOptions, setDeliveryOption] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
-  const fetchCheckoutData = async () => {
-    let response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
-    setDeliveryOption(response.data);
-
-    response = await axios.get('/api/payment-summary');
-    setPaymentSummary(response.data);
-  }
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const fetchCheckoutData = async () => {
+      const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+      setDeliveryOption(response.data);
+    }
     fetchCheckoutData();
+  }, []);
+
+  useEffect(() => {
+    const fetchPaymentSummary = async () => {
+      const response = await axios.get('/api/payment-summary');
+      setPaymentSummary(response.data);
+    };
+    fetchPaymentSummary();
   }, [cart]);
 
-  // if (!cart.length || !deliveryOptions.length) {
-  //   return <div>Loading...</div>;
-  // }
   return (
     <>
       <link rel="icon" href="images/cart-favicon.png" />
